@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing System</title>
+    <link rel="stylesheet" href="style3.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <h2>
+            <h2>🧾 Billing System</h2>
+        </h2>
+        <label>Product :</label>
+        <input type="text" id="name">
+        <label> Quantity :</label>
+        <input type="number" id="count">
+        <label>Price :</label>
+        <input type="number" id="price">
+        <button onclick="checkBill()">Add Item</button>
+    </div>
+
+    <div>
+        <table id="table">
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th> 
+
+            </tr>
+
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+
+            </tr>
+        </table> 
+
+        <h3>Grand Total: ₹0</h3>
+    </div>
+
+    <script>
+        
+        let grandTotal = 0;
+
+
+        function checkBill() {
+            let name = document.getElementById("name").value
+            let qty = document.getElementById("count").value
+            let price = document.getElementById("price").value
+
+            if (name === "" || qty === "" || price === "") {
+                alert("Please fill all fields");
+                return;
+            }
+
+            let total = qty * price;
+            grandTotal += total;
+
+            let table = document.getElementById("table");
+            let row = table.insertRow();
+
+            row.insertCell(0).innerText = name;
+            row.insertCell(1).innerText = qty;
+            row.insertCell(2).innerText = "₹" + price;
+            row.insertCell(3).innerText = "₹" + total;
+
+            document.querySelector("h3").innerText= "Grand Total : ₹"+ grandTotal;
+            document.getElementById("name").value = "";
+            document.getElementById("count").value = "";
+            document.getElementById("price").value = "";
+        }
+    </script>
+
+</body>
+
+</html>

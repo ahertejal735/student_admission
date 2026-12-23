@@ -1,0 +1,123 @@
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f7f7f7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* Form Container */
+.container {
+    background: #fff;
+    width: 360px;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-bottom: 25px;
+    text-align: center; /* center form text */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #333;
+    text-align: left; /* keep label left-aligned for readability */
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #bbb;
+    outline: none;
+    transition: all 0.2s;
+}
+
+input:focus {
+    border-color: #888;
+}
+
+/* Button */
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    background:#333;
+    color: rgb(250, 248, 248);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #333;
+}
+
+/* Table Styling */
+table {
+    width: 650px;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fff;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    text-align: center; /* center all table content */
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #555;
+    color: white;
+    font-weight: bold;
+}
+
+#table td:nth-child(3),
+#table td:nth-child(4) {
+    color: #000;
+    font-weight: 500;
+}
+
+/* Grand Total */
+h3 {
+    margin-top: 15px;
+    color: #202122;
+}
+
+/* Responsive */
+@media(max-width:700px){
+    .container { width: 90%; }
+    table { width: 100%; }
+}
+
+
+
+
+
+
+
+
+
+
+    

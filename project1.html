@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Login Form</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <h2 style="text-align: center;">Login Form</h2>
+    <label>User name</label><br>
+    <input type="text" id="nameInput" placeholder="Enter Your User name"><br><br>
+
+    <label>Password</label><br>
+    <input type="password" id="passInput" placeholder="Enter Your Password"><br><br>
+
+    <div class="error" id="result"></div>
+
+    <button onclick="checkPage()">Login</button>
+  </div>
+
+  <script>
+
+    function checkPage() {
+
+      let nameInput = document.getElementById("nameInput");
+      let passInput = document.getElementById("passInput");
+      let result = document.getElementById("result");
+
+      let name = nameInput.value;
+      let pass = passInput.value;
+
+      // result.textContent = "";
+      // nameInput.style.border = "";
+      // passInput.style.border = "";
+
+      if (name === "" && pass === "") {
+        result.innerText = "Please enter your Name and Password";
+        result.style.color = "red";
+        return;
+      }
+
+      if (name === "") {
+        nameInput.style.border = "1px solid red";
+        result.textContent = "Username is required";
+        return;
+      }
+
+      if (pass === "") {
+        passInput.style.border = "1px solid red";
+        result.textContent = "Password is required";
+        return;
+      }
+
+      if (name === "Tejal Aher" && pass === "1234") {
+        alert("Login Successful!");
+      } else {
+        alert("Wrong information");
+      }
+    }
+
+
+  </script>
+
+</body>
+
+</html>

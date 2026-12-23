@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting Eligibility Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1 style="color: rgb(10, 10, 134);">Check Voting Eligibility</h1><br>
+        <p><b><i>Enter your age to see if you are eligible to vote:</i></b></p>
+        <input type="name" id="nameInput" placeholder="Enter your name"><br>
+        <input type="number" id="ageInput" placeholder="Enter your age" min="0"><br>
+        <button onclick="checkEligibility()">Check</button>
+        <button class="reset" onclick="resetData()">Reset</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function checkEligibility() {
+            let nameInput = document.getElementById("nameInput");
+            let ageInput = document.getElementById("ageInput");
+            let res = document.getElementById("result");
+
+            nameInput.style.border = "";
+            ageInput.style.border = "";
+
+            let name = nameInput.value.trim();
+            let age = Number(ageInput.value);
+
+            if (name === "" && ageInput.value === "") {
+                res.innerText = "Please enter your Name and Age";
+                res.style.color = "red";
+                return;
+            }
+
+            if (name === "") {
+                nameInput.style.border = "2px solid red";
+                res.textContent = "Please enter your Name";
+                res.style.color = "red";
+                return;
+            }
+
+
+            if (ageInput.value === "") {
+                ageInput.style.border = "2px solid red";
+                res.textContent = "Please enter your Age";
+                res.style.color = "red";
+                return;
+            }
+
+            if (!/^[a-zA-Z ]+$/.test(name)) {
+                nameInput.style.border = "2px solid red";
+                res.textContent = "Name can only contain letters";
+                res.style.color = "red";
+                return;
+            }
+
+            if (age >= 18) {
+                res.textContent = "You are Eligible to Vote";
+                res.style.color = "green";
+
+            } else {
+                res.textContent = " You are NOT Eligible to Vote ";
+                res.style.color = "red";
+
+            }
+        }
+     function resetData() {
+            document.getElementById("nameInput").value = "";
+            document.getElementById("ageInput").value = "";
+            document.getElementById("result").textContent = "";
+
+        }
+    </script>
+</body>
+
+</html>

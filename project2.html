@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+    <div class="container">
+         <h2 style="text-align: center;">Login Form</h2>
+        <label>Email OR Phone</label><br>
+        <input type="Email" id="emailInput"><br><br>
+
+        <label>Password</label><br>
+        <input type="Password" id="passInput"><br>
+        <a href="#">Forgot Password</a> <br><br>
+        <button onclick="checkLogin()">Login</button><br><br>
+        Not a member?<a href="#">Signup now</a>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function checkLogin() {
+            let emailInput = document.getElementById("emailInput");
+            let passInput = document.getElementById("passInput");
+            let res= document.getElementById("result");
+
+            let email = emailInput.value;
+            let pass = passInput.value;
+
+            if (email === "" && pass === "") {
+                res.innerText = "Please enter your email and password";
+                res.style.color = "red";
+                return;
+            }
+
+            if (email === "") {
+                res.innerText = "Please enter your email";
+                res.style.color = "red";
+                return;
+            }
+
+            if (pass === "") {
+                res.innerText = "Please enter your password";
+                res.style.color = "red";
+                return;
+            }
+
+            res.innerText = "Login successfully";
+            res.style.color = "green";
+            alert("Login successfully");
+        }
+
+    </script>
+
+
+
+</body>
+
+</html>

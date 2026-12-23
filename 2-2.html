@@ -1,0 +1,49 @@
+<!-- 1) There is a div and a button.
+On button click:
+      If div is visible → hide it
+      If hidden → show it -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Div Visibility</title>
+      <style>
+            #myDiv {
+                  width: 200px;
+                  height: 100px;
+                  background-color: lightblue;
+                  text-align: center;
+                  line-height: 100px;
+                  margin-bottom: 10px;
+            }
+      </style>
+</head>
+
+<body>
+
+      <div id="myDiv">I am a div</div>
+      <button id="toggleBtn">Div</button>
+
+      <script>
+            let div = document.getElementById('myDiv');
+            let button = document.getElementById('toggleBtn');
+
+            button.addEventListener('click', () => {
+
+                  if (div.style.display === 'none') {
+                        div.style.display = 'block';
+                  } else {
+                        div.style.display = 'none';
+                  }
+            });
+      </script>
+
+</body>
+
+</html>
+
+

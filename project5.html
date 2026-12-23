@@ -1,0 +1,292 @@
+ <!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Admission Form</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e1e;
+            color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 450px;
+            margin: 50px auto;
+            background: #2c2c2c;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(22, 27, 23, 0.5);
+        }
+
+        label {
+            font-weight: 500;
+            display: block;
+            margin-top: 15px;
+            color: #e0e0e0;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background: #3a3a3a;
+            color: #f0f0f0;
+        }
+
+        .gender input {
+            width: auto;
+            margin-right: 8px;
+        }
+
+
+        button {
+            margin-top: 25px;
+            padding: 12px;
+            width: 100%;
+            background: #e75959;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+
+        }
+
+        button:hover {
+            background: #ff3b3b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2 style="text-align: center;">Student Admission Form</h2>
+
+        <form onsubmit="return validateForm()">
+            <label>Full Name</label>
+            <input type="text" id="name">
+
+            <label>Email</label>
+            <input type="email" id="email">
+
+            <label>Phone Number</label>
+            <input type="text" id="phone">
+
+            <label>Gender</label>
+            <div class="gender">
+                <input type="radio" name="gender" value="Male"> Male
+                <input type="radio" name="gender" value="Female"> Female
+            </div>
+
+            <label>Course</label>
+            <select id="course">
+                <option value="">Select Course</option>
+                <option>BCA</option>
+                <option>MCA</option>
+                <option>11th</option>
+                <option>12th</option>
+            </select>
+            <button type="submit">Submit</button>
+
+        </form>
+    </div>
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+            let course = document.getElementById("course").value;
+            let gender = document.querySelector('input[name="gender"]:checked');
+
+
+            let phonePattern = /^[0-9]{10}$/;
+            if (name === "" || email === "" || phone === "" || !gender || course === "") {
+                alert("Please enter All your details");
+                return false;
+            }
+
+            if (!phonePattern.test(phone)) {
+                alert("Please enter a valid 10-digit phone number");
+                return false;
+            }
+
+            alert("Admission Form Submitted Successfully!");
+            window.location.href = "https://baapcompany.com/";
+            return false;
+        }
+
+    </script>
+
+</body>
+
+</html> -->
+
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Admission Form</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e1e;
+            color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 450px;
+            margin: 50px auto;
+            background: #2c2c2c;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(22, 27, 23, 0.5);
+        }
+
+        label {
+            font-weight: 500;
+            display: block;
+            margin-top: 15px;
+            color: #e0e0e0;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background: #3a3a3a;
+            color: #f0f0f0;
+        }
+
+        .gender input {
+            width: auto;
+            margin-right: 8px;
+        }
+
+
+        button {
+            margin-top: 25px;
+            padding: 12px;
+            width: 100%;
+            background: #e75959;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+
+        }
+
+        button:hover {
+            background: #ff3b3b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2 style="text-align: center;">Student Admission Form</h2>
+
+        <form onsubmit="return validateForm()">
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Enter your email">
+
+            <label>Phone Number</label>
+            <input type="tel" maxlength="10" id="phone" placeholder="Enter your Phone no">
+
+            <label>Gender</label>
+            <div class="gender">
+                <input type="radio" name="gender" value="Male"> Male
+                <input type="radio" name="gender" value="Female"> Female
+            </div>
+
+            <label>Course</label>
+            <select id="course">
+                <option value="">Select Course</option>
+                <option>BCA</option>
+                <option>MCA</option>
+                <option>11th</option>
+                <option>12th</option>
+            </select>
+            <button type="submit">Submit</button>
+
+        </form>
+    </div>
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name");
+            let email = document.getElementById("email");
+            let phone = document.getElementById("phone");
+            let course = document.getElementById("course");
+            let gender = document.querySelector('input[name="gender"]:checked');
+
+            [name, email, phone, course].forEach(field => {
+                field.style.border = "1px solid #555";
+            });
+
+            let isValid = true;
+
+            if (name.value.trim() === "") {
+                name.style.border = "1px solid red";
+                isValid = false;
+            }
+
+            if (email.value.trim() === "") {
+                email.style.border = "1px solid red";
+                isValid = false;
+            }
+
+            if (phone.value.trim() === "") {
+                phone.style.border = "1px solid red";
+                isValid = false;
+            }
+
+            if (course.value.trim() === "") {
+                course.style.border = "1px solid red";
+                isValid = false;
+            }
+
+            if (!gender) {
+                alert("Please select gender");
+                isValid = false;
+            }
+
+            if (isValid) {
+                alert("Admission Form Submitted Successfully!");
+                window.location.href = "https://baapcompany.com/";
+            }
+
+            return false;
+        }
+
+        let inputs = document.querySelectorAll("input, select");
+
+        inputs.forEach(input => {
+            input.addEventListener("input", function () {
+                this.style.border = "1px solid #555";
+            });
+        });
+
+
+    </script>
+
+</body>
+
+</html>  

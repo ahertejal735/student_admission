@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML CSS JS Example</title>
+
+  <!-- CSS -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    #box {
+      width: 150px;
+      height: 150px;
+      background-color: skyblue;
+      margin: 20px auto;
+      transition: 0.3s;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HTML -->
+  <h1 id="title">Click the button</h1>
+  <div id="box"></div>
+  <button onclick="changeBox()">Click Me</button>
+  <!-- JavaScript -->
+  <script>
+    function changeBox() {
+      document.getElementById("title").textContent = "DOM Changed!";
+      document.getElementById("box").style.backgroundColor = "orange";
+      document.getElementById("box").style.borderRadius = "50%";
+
+    }
+   
+    
+  </script>
+
+</body>
+</html>
